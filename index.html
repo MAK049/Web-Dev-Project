@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lost and Found Caseboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#board">Skip to case board</a>
+
+  <header class="site-header">
+    <h1>Lost and Found Caseboard</h1>
+    <p>For the campus help desk: log items, match lost reports to found items, close cases.</p>
+    <nav aria-label="Page sections">
+      <a href="#report">Report</a>
+      <a href="#board">Board</a>
+      <a href="#matches">Matches</a>
+    </nav>
+    <ol class="steps" aria-label="How the desk uses this board">
+      <li>Log every lost report and found item</li>
+      <li>Check likely matches for each lost report</li>
+      <li>Mark the case resolved when the owner collects it</li>
+    </ol>
+  </header>
+
+  <main class="layout">
+    <section id="report" class="panel" aria-labelledby="report-h">
+      <h2 id="report-h">Report an item</h2>
+      <form id="case-form">
+        <fieldset>
+          <legend>This item was</legend>
+          <label><input type="radio" name="type" value="lost" required> Lost</label>
+          <label><input type="radio" name="type" value="found"> Found</label>
+        </fieldset>
+
+        <label for="name">Item name</label>
+        <input id="name" name="name" type="text" required minlength="3" maxlength="40" placeholder="Blue water bottle">
+
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+          <option value="">Choose a category</option>
+        </select>
+
+        <label for="location">Where</label>
+        <select id="location" name="location" required>
+          <option value="">Choose a location</option>
+        </select>
+
+        <label for="date">Date lost or found</label>
+        <input id="date" name="date" type="date" required>
+
+        <label for="contact">Contact email</label>
+        <input id="contact" name="contact" type="email" required placeholder="name@students.nust.edu.pk">
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="3" required minlength="10" maxlength="200"
+          placeholder="Colour, brand, marks, what is inside"></textarea>
+
+        <button type="submit">Add case</button>
+        <p id="form-msg" role="status"></p>
+      </form>
+    </section>
+
+    <div class="stack">
+      <section id="board" class="panel" aria-labelledby="board-h">
+        <h2 id="board-h">Case board</h2>
+        <p id="stats" class="stats"></p>
+
+        <form id="filters" class="filters" aria-label="Filter cases">
+          <div>
+            <label for="f-query">Search</label>
+            <input id="f-query" type="search" placeholder="Name, place or detail">
+          </div>
+          <div>
+            <label for="f-status">Status</label>
+            <select id="f-status">
+              <option value="all">All cases</option>
+              <option value="lost">Lost, open</option>
+              <option value="found">Found, open</option>
+              <option value="resolved">Resolved</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-category">Category</label>
+            <select id="f-category"><option value="all">All categories</option></select>
+          </div>
+          <button type="reset" class="secondary">Clear filters</button>
+        </form>
+
+        <p id="count" role="status"></p>
+        <div id="cases" class="grid"></div>
+        <p id="empty" class="empty" hidden>No cases match these filters. Clear a filter or add a new case.</p>
+      </section>
+
+      <section id="matches" class="panel" aria-labelledby="matches-h">
+        <h2 id="matches-h">Find matches for a lost report</h2>
+        <label for="match-select">Lost report</label>
+        <select id="match-select"></select>
+        <ol id="match-list" class="matches"></ol>
+        <p id="match-msg" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Runs fully in the browser. Cases reset on reload until a server is added in Assignment 3.</p>
+  </footer>
+</body>
+</html>
